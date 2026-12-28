@@ -72,8 +72,9 @@ struct Note: Codable, Identifiable {
 @Observable final class Store {
     var notes: [Note] = [] { didSet { save() } }
     var book = UserDefaults.standard.string(forKey: "book") ?? "دفتر من" { didSet { UserDefaults.standard.set(book, forKey: "book") } }
-    var chapter = "", page = "", topic = ""
-    var category = NoteKind.general
+    var chapter = ""
+    var page = ""
+    var topic = ""    var category = NoteKind.general
     var error: String?
     private var canSave = true
     private let file = URL.documentsDirectory.appending(path: "notes.json")
