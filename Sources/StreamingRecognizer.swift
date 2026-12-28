@@ -15,7 +15,7 @@ enum StreamingEvent: Sendable, Equatable {
 }
 
 /// Push-based recognizer that segments (its own Silero VAD) and commits on its own.
-nonisolated protocol StreamingRecognizer: AnyObject, Sendable {
+ protocol StreamingRecognizer: AnyObject, Sendable {
     /// Drops the current session and starts a new one.
     func reset() async
     /// 16 kHz mono PCM, any chunk size.
